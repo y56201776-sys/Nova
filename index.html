@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA Discord Server</title>
+<style>
+    /* إعدادات الجسم والخلفية */
+    body, html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+        color: #fff;
+    }
+
+    /* خلفية النجوم */
+    #stars {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: transparent;
+    }
+
+    /* الصندوق الرئيسي */
+    .container {
+        position: relative;
+        z-index: 2;
+        max-width: 700px;
+        margin: auto;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0,0,0,0.6);
+        padding: 50px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 0 40px rgba(0,0,0,0.7);
+        backdrop-filter: blur(10px);
+    }
+
+    h1 {
+        font-size: 3em;
+        color: #00ffe0;
+        text-shadow: 0 0 15px #00ffe0, 0 0 30px #00ffe0;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 1.2em;
+        margin-bottom: 30px;
+        line-height: 1.6;
+        color: #ddd;
+    }
+
+    /* زر الدعوة */
+    .invite-btn {
+        display: inline-block;
+        padding: 15px 40px;
+        font-size: 1.3em;
+        color: #fff;
+        background: linear-gradient(135deg, #7289da, #00ffe0);
+        border: none;
+        border-radius: 50px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .invite-btn::after {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: rgba(255,255,255,0.2);
+        transform: rotate(45deg);
+        transition: all 0.5s;
+    }
+
+    .invite-btn:hover::after {
+        top: -20%;
+        left: -20%;
+    }
+
+    .invite-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    }
+
+    /* تصميم متجاوب */
+    @media (max-width: 600px) {
+        h1 { font-size: 2em; }
+        p { font-size: 1em; }
+        .invite-btn { padding: 12px 30px; font-size: 1em; }
+    }
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="container">
+    <h1>مرحبا بك في سيرفر NOVA</h1>
+    <p>انضم إلى مجتمع NOVA على ديسكورد لتجربة مميزة مليئة بالدردشة، الألعاب، الفعاليات، والمنافسات الممتعة. مجتمعنا متفاعل وجاهز لاستقبالك!</p>
+    <a class="invite-btn" href="https://discord.gg/393SexFpz" target="_blank">انضم الآن</a>
+</div>
+
+<script>
+    // تأثير النجوم
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+
+    let stars = [];
+    const numStars = 200;
+
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    for(let i=0; i<numStars; i++){
+        stars.push({
+            x: Math.random()*canvas.width,
+            y: Math.random()*canvas.height,
+            r: Math.random()*1.5 + 0.5,
+            dx: (Math.random()-0.5)*0.2,
+            dy: (Math.random()-0.5)*0.2
+        });
+    }
+
+    function drawStars(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        for(let i=0;i<stars.length;i++){
+            const s = stars[i];
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+            ctx.fillStyle = "#fff";
+            ctx.fill();
+            s.x += s.dx;
+            s.y += s.dy;
+
+            if(s.x < 0 || s.x > canvas.width) s.dx *= -1;
+            if(s.y < 0 || s.y > canvas.height) s.dy *= -1;
+        }
+        requestAnimationFrame(drawStars);
+    }
+
+    drawStars();
+</script>
+
+</body>
+</html>
